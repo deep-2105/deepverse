@@ -23,6 +23,7 @@ export function initSound() {
   const ambBox = cluster.querySelector("[data-amb]");
   const fxBox = cluster.querySelector("[data-fx]");
   const vol = cluster.querySelector("[data-vol]");
+  const AudioContextClass = window.AudioContext || window.webkitAudioContext;
 
   let ctx, master, ambGain, sfxGain, on = false, shimmerTimer, windTimer, removeUiSounds = () => {};
   const saved = (() => { try { return JSON.parse(localStorage.getItem("deepverse-sound")) || {}; } catch { return {}; } })();
@@ -47,7 +48,6 @@ export function initSound() {
   function wind() { if (!on || !ambOn || muted) return; clearTimeout(windTimer); SFX && SFX.wind(); windTimer = setTimeout(wind, 8000 + Math.random() * 12000); }
 
   btn.addEventListener("click", () => {
-    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
     if (!AudioContextClass) {
       btn.disabled = true;
       btn.setAttribute("aria-label", "Sound is not supported in this browser");
