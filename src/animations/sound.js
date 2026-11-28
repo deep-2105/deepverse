@@ -36,7 +36,7 @@ export function initSound() {
   }
 
   function build() {
-    ctx = new (window.AudioContext || window.webkitAudioContext)();
+    ctx = new AudioContextClass();
     master = ctx.createGain(); master.gain.value = level; master.connect(ctx.destination);
     ambGain = ctx.createGain(); ambGain.gain.value = 0; ambGain.connect(master);
     sfxGain = ctx.createGain(); sfxGain.gain.value = 0.55; sfxGain.connect(master);
@@ -47,7 +47,14 @@ export function initSound() {
   function wind() { if (!on || !ambOn || muted) return; clearTimeout(windTimer); SFX && SFX.wind(); windTimer = setTimeout(wind, 8000 + Math.random() * 12000); }
 
   btn.addEventListener("click", () => {
-    if (!ctx) build(); if (ctx.state === "suspended") ctx.resume();
+    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+    if (!AudioContextClass) {
+      btn.disabled = true;
+      btn.setAttribute("aria-label", "Sound is not supported in this browser");
+      return;
+    }
+    if (!ctx) build();
+    if (ctx.state === "suspended") ctx.resume();
     on = !on; muted = !on; btn.classList.toggle("is-on", on); cluster.classList.toggle("is-open", on); savePreference();
     ambGain.gain.linearRampToValueAtTime(on && ambOn ? 0.5 : 0, ctx.currentTime + 1.0);
     if (on && ambOn) {
