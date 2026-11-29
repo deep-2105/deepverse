@@ -53,8 +53,24 @@ export function initSound() {
       btn.setAttribute("aria-label", "Sound is not supported in this browser");
       return;
     }
-    if (!ctx) build();
-    if (ctx.state === "suspended") ctx.resume();
+    if (!ctx) {
+      try {
+        build();
+      } catch {
+        btn.disabled = true;
+        btn.setAttribute("aria-label", "Sound could not be initialized");
+        return;
+      }
+    }
+    if (ctx.state === "suspended") {
+      ctx.resume().catch(() => {
+        btn.classList.remove("is-on");
+        cluster.classList.remove("is-open");
+        on = false;
+        muted = true;
+        savePreference();
+      });
+    }
     on = !on; muted = !on; btn.classList.toggle("is-on", on); cluster.classList.toggle("is-open", on); savePreference();
     ambGain.gain.linearRampToValueAtTime(on && ambOn ? 0.5 : 0, ctx.currentTime + 1.0);
     if (on && ambOn) {
