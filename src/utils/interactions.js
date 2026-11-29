@@ -132,9 +132,9 @@ function contactForm() {
     const message = (data.get("message") || "").toString().trim();
     const validEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
 
-    if (!name || !validEmail || !message) {
+    if (!name || !validEmail || !message || name.length > 80 || email.length > 254 || message.length > 3000) {
       if (note) {
-        note.textContent = "Please complete every field with a valid email.";
+        note.textContent = "Please complete every field with a valid email and stay within the field length limits.";
         note.style.color = "var(--ember)";
       }
       gsap.fromTo(form, { x: -8 }, { x: 0, duration: 0.5, ease: "elastic.out(1,0.4)" });
