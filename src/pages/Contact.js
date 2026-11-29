@@ -37,18 +37,18 @@ export default function Contact() {
       <form class="form glass reveal" id="contact-form" novalidate>
         <div>
           <label for="cf-name">Your Name</label>
-          <input id="cf-name" name="name" type="text" placeholder="Your name" required />
+          <input id="cf-name" name="name" type="text" placeholder="Your name" autocomplete="name" maxlength="80" required />
         </div>
         <div>
           <label for="cf-email">Your Email</label>
-          <input id="cf-email" name="email" type="email" placeholder="you@realm.dev" required />
+          <input id="cf-email" name="email" type="email" placeholder="you@realm.dev" autocomplete="email" inputmode="email" maxlength="254" required />
         </div>
         <div>
           <label for="cf-msg">The Message</label>
-          <textarea id="cf-msg" name="message" placeholder="Tell me about your quest..." required></textarea>
+          <textarea id="cf-msg" name="message" placeholder="Tell me about your quest..." maxlength="3000" required></textarea>
         </div>
         <button type="submit" class="btn btn--gold">✦ Send the Owl</button>
-        <p class="form__note" id="cf-note">Encrypted by moonlight. No spam, ever.</p>
+        <p class="form__note" id="cf-note" role="status" aria-live="polite" aria-atomic="true">Encrypted by moonlight. No spam, ever.</p>
       </form>
     </div>
   </section>`;
