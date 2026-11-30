@@ -51,7 +51,8 @@ export function initScrollReveals() {
   // Skill bars fill when in view
   gsap.utils.toArray(".skillcard").forEach((card) => {
     const bar = card.querySelector(".skill-bar i");
-    const level = card.getAttribute("data-level") || 80;
+    if (!bar) return;
+    const level = Math.min(100, Math.max(0, Number(card.getAttribute("data-level")) || 80));
     ScrollTrigger.create({
       trigger: card,
       start: "top 82%",
