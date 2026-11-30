@@ -12,8 +12,8 @@ export function initSound() {
   const cluster = document.createElement("div");
   cluster.className = "sound-cluster";
   cluster.innerHTML = `
-    <button class="sound-toggle" aria-label="Toggle sound"><div class="bars"><i></i><i></i><i></i><i></i></div></button>
-    <div class="sound-panel">
+    <button class="sound-toggle" aria-label="Toggle sound" aria-pressed="false" aria-expanded="false" aria-controls="deepverse-sound-panel"><div class="bars"><i></i><i></i><i></i><i></i></div></button>
+    <div class="sound-panel" id="deepverse-sound-panel">
       <label class="sp-row"><span>Ambient</span><input type="checkbox" data-amb checked></label>
       <label class="sp-row"><span>Effects</span><input type="checkbox" data-fx checked></label>
       <label class="sp-row"><span>Volume</span><input type="range" data-vol min="0" max="100" value="60"></label>
@@ -42,7 +42,7 @@ export function initSound() {
     ambGain = ctx.createGain(); ambGain.gain.value = 0; ambGain.connect(master);
     sfxGain = ctx.createGain(); sfxGain.gain.value = 0.55; sfxGain.connect(master);
     SFX = makeSfx(ctx, sfxGain, () => muted || !fxOn);
-    removeUiSounds = wireUiSounds(); SFX.startup();
+    removeUiSounds = wireUiSounds();
   }
   function shimmer() { if (!on || !ambOn) return; clearTimeout(shimmerTimer); const o=ctx.createOscillator(),g=ctx.createGain(); o.type="sine"; o.frequency.value=660+Math.random()*660; g.gain.value=0; o.connect(g).connect(ambGain); const t=ctx.currentTime; g.gain.linearRampToValueAtTime(.05,t+.4); g.gain.linearRampToValueAtTime(0,t+2.4); o.start(t); o.stop(t+2.5); shimmerTimer=setTimeout(shimmer,3000+Math.random()*4000); }
   function wind() { if (!on || !ambOn || muted) return; clearTimeout(windTimer); SFX && SFX.wind(); windTimer = setTimeout(wind, 8000 + Math.random() * 12000); }
@@ -71,7 +71,8 @@ export function initSound() {
         savePreference();
       });
     }
-    on = !on; muted = !on; btn.classList.toggle("is-on", on); cluster.classList.toggle("is-open", on); savePreference();
+    on = !on; muted = !on; btn.classList.toggle("is-on", on); cluster.classList.toggle("is-open", on); btn.setAttribute("aria-pressed", String(on)); btn.setAttribute("aria-expanded", String(on)); savePreference();
+    if (on) SFX?.startup();
     ambGain.gain.linearRampToValueAtTime(on && ambOn ? 0.5 : 0, ctx.currentTime + 1.0);
     if (on && ambOn) {
       shimmer();
