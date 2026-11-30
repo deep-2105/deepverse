@@ -66,15 +66,20 @@ async function fetchRepositoryPages() {
 }
 
 export async function fetchGithubRepositories() {
+  let cachedItems = null;
+  let cacheAge = Infinity;
+
   try {
     const cached = JSON.parse(localStorage.getItem(CACHE_KEY));
-    const cacheAge = Date.now() - Number(cached?.time);
+    cacheAge = Date.now() - Number(cached?.time);
     const validCache = Array.isArray(cached?.items)
       && Number.isFinite(cacheAge)
       && cacheAge >= 0
-      && cacheAge < 86400000
       && cached.items.every((repo) => repo && typeof repo.name === "string" && typeof repo.url === "string");
-    if (validCache) return cached.items;
+    if (validCache) {
+      cachedItems = cached.items;
+      if (cacheAge < 86400000) return cachedItems;
+    }
   } catch {}
 
   try {
@@ -84,7 +89,7 @@ export async function fetchGithubRepositories() {
     } catch {}
     return items.length ? items : localFallback();
   } catch {
-    return localFallback();
+    return cachedItems?.length ? cachedItems : localFallback();
   }
 }
 
