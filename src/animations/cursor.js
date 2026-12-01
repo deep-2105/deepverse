@@ -23,7 +23,8 @@ export function initCursor() {
     if (event.target.closest(interactiveSelector)) ring.classList.add("is-hot");
   };
   const out = (event) => {
-    if (event.relatedTarget?.closest?.(interactiveSelector)) return;
+    const next = event.relatedTarget;
+    if (next instanceof Element && next.closest(interactiveSelector)) return;
     ring.classList.remove("is-hot");
   };
   window.addEventListener("pointermove", move, { passive: true });
