@@ -55,10 +55,20 @@ export function initAtmosphere() {
     if (document.hidden) {
       window.clearTimeout(travelerTimer);
       window.clearTimeout(stormTimer);
+      window.clearTimeout(travelerExitTimer);
+      window.clearTimeout(stormExitTimer);
       travelerTimer = null;
       stormTimer = null;
-    } else if (!travelerElement && !travelerTimer) scheduleTraveler();
-    if (!document.hidden && !stormTimer) scheduleStorm();
+      travelerExitTimer = null;
+      stormExitTimer = null;
+      travelerElement?.remove();
+      travelerElement = null;
+      layer.classList.remove("is-storm");
+      return;
+    }
+
+    if (!travelerElement && !travelerTimer) scheduleTraveler();
+    if (!stormTimer) scheduleStorm();
   };
 
   document.addEventListener("visibilitychange", onVisibility);
