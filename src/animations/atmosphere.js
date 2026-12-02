@@ -21,7 +21,8 @@ export function initAtmosphere() {
 
   function scheduleTraveler() {
     travelerTimer = window.setTimeout(() => {
-      if (stopped || document.hidden) return scheduleTraveler();
+      travelerTimer = null;
+      if (stopped || document.hidden) return;
       travelerElement = document.createElement("div");
       travelerElement.className = "light-traveler";
       travelerElement.innerHTML = traveler;
@@ -41,7 +42,8 @@ export function initAtmosphere() {
 
   function scheduleStorm() {
     stormTimer = window.setTimeout(() => {
-      if (stopped || document.hidden) return scheduleStorm();
+      stormTimer = null;
+      if (stopped || document.hidden) return;
       layer.classList.add("is-storm");
       stormExitTimer = window.setTimeout(() => {
         stormExitTimer = null;
