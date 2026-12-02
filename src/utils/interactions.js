@@ -106,7 +106,8 @@ function episodeRowArrows() {
       const dir = Number.parseInt(btn.dataset.dir, 10);
       if (!Number.isFinite(dir) || dir === 0) return;
       const amount = Math.max(track.clientWidth * 0.8, 320);
-      track.scrollBy({ left: dir * amount, behavior: "smooth" });
+      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      track.scrollBy({ left: dir * amount, behavior: reduceMotion ? "auto" : "smooth" });
     });
   });
 }
