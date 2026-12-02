@@ -20,7 +20,7 @@ export default function Projects() {
         <div><span class="eyebrow">Public Archive</span><h3 id="github-directory-title">GitHub Repository Directory</h3></div>
         <span data-github-status role="status" aria-live="polite">Loading public repositories...</span>
       </div>
-      <label class="github-search"><span>Filter projects</span><input type="search" data-github-search aria-label="Filter GitHub repositories by name, language, or topic" placeholder="Name, language or topic" /></label>
+      <label class="github-search"><span>Filter projects</span><input type="search" data-github-search aria-label="Filter GitHub repositories by name, language, or topic" placeholder="Name, language or topic" maxlength="100" autocomplete="off" enterkeyhint="search" /></label>
       <div class="github-directory__list" data-github-list aria-live="polite" aria-relevant="additions text"><p class="github-empty">Loading public repositories...</p></div>
     </div>
 
