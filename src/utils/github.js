@@ -49,10 +49,20 @@ async function fetchRepositoryPages() {
   const repositories = [];
 
   for (let page = 1; page <= MAX_PAGES; page += 1) {
-    const response = await fetch(
-      `https://api.github.com/users/${USERNAME}/repos?per_page=${PAGE_SIZE}&page=${page}&sort=updated`,
-      { headers: { Accept: "application/vnd.github+json" } },
-    );
+    const controller = new AbortController();
+    const timeout = window.setTimeout(() => controller.abort(), 10000);
+    let response;
+    try {
+      response = await fetch(
+        `https://api.github.com/users/${USERNAME}/repos?per_page=${PAGE_SIZE}&page=${page}&sort=updated`,
+        {
+          headers: { Accept: "application/vnd.github+json" },
+          signal: controller.signal,
+        },
+      );
+    } finally {
+      window.clearTimeout(timeout);
+    }
     if (!response.ok) throw new Error(`GitHub request failed: ${response.status}`);
 
     const batch = await response.json();
