@@ -19,7 +19,7 @@ export default function Contact() {
   return `
   <aside class="lumos glass" id="lumos" aria-label="Lumos assistant">
     <span class="eyebrow">Lumos</span><p data-lumos-output role="status" aria-live="polite" aria-atomic="true">Ask about Deep Sharma or the project archive.</p>
-    <form><input aria-label="Ask Lumos" placeholder="Ask Lumos" /><button class="btn btn--ghost" type="submit">Ask</button></form>
+    <form><input aria-label="Ask Lumos" placeholder="Ask Lumos" maxlength="160" autocomplete="off" enterkeyhint="send" /><button class="btn btn--ghost" type="submit">Ask</button></form>
   </aside>
   <section class="section contact" id="contact">
     <div class="section-head">
