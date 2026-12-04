@@ -1,7 +1,7 @@
 import { profile, projects, skills, education } from "../utils/data.js";
 
 function answer(question) {
-  const q = question.normalize("NFKC").toLocaleLowerCase().replace(/[^\\p{L}\\p{N}]+/gu, " ").trim();
+  const q = question.normalize("NFKC").toLocaleLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim();
   if (!q) return "Type a question about Deep Sharma or the project archive.";
   if (q.includes("attendx")) return projects.find((project) => project.name.toLowerCase() === "attendx")?.desc || "AttendX is in the project archive.";
   if (q.includes("blindside")) return projects.find((project) => project.name.toLowerCase() === "blindside")?.desc || "BlindSide is in the project archive.";
