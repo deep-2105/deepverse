@@ -48,9 +48,24 @@ export function initGithubDirectory(root) {
   if (!input || !list || !status) return;
 
   let items = [];
+  const normalizeSearch = (value) => value
+    .normalize("NFKD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLocaleLowerCase()
+    .trim()
+    .replace(/\s+/g, " ");
+
   const render = () => {
-    const query = input.value.trim().toLowerCase();
-    const visible = items.filter((repo) => `${repo.name} ${repo.description} ${repo.language} ${(repo.topics || []).join(" ")}`.toLowerCase().includes(query));
+    const query = normalizeSearch(input.value);
+    const visible = items.filter((repo) => {
+      const searchable = normalizeSearch([
+        repo.name,
+        repo.description,
+        repo.language,
+        ...(repo.topics || []),
+      ].join(" "));
+      return searchable.includes(query);
+    });
     list.innerHTML = visible.map(card).join("") || `<p class="github-empty">No matching public repositories.</p>`;
     status.textContent = `${visible.length} public repositor${visible.length === 1 ? "y" : "ies"}`;
   };
