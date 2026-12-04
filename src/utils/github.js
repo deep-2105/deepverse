@@ -51,24 +51,27 @@ async function fetchRepositoryPages() {
   for (let page = 1; page <= MAX_PAGES; page += 1) {
     const controller = new AbortController();
     const timeout = window.setTimeout(() => controller.abort(), 10000);
-    let response;
     try {
-      response = await fetch(
+      const response = await fetch(
         `https://api.github.com/users/${USERNAME}/repos?per_page=${PAGE_SIZE}&page=${page}&sort=updated`,
         {
           headers: { Accept: "application/vnd.github+json" },
           signal: controller.signal,
         },
       );
+      if (!response.ok) throw new Error(`GitHub request failed: ${response.status}`);
+
+      const batch = await response.json();
+      if (!Array.isArray(batch)) throw new Error("Unexpected GitHub API response");
+
+      const validBatch = batch.filter((repo) =>
+        repo && typeof repo.name === "string" && repo.name.trim()
+        && typeof repo.html_url === "string" && /^https?:\/\//i.test(repo.html_url)
+      );
+      repositories.push(...validBatch.map(normalize));
     } finally {
       window.clearTimeout(timeout);
     }
-    if (!response.ok) throw new Error(`GitHub request failed: ${response.status}`);
-
-    const batch = await response.json();
-    if (!Array.isArray(batch)) throw new Error("Unexpected GitHub API response");
-
-    repositories.push(...batch.map(normalize));
     if (batch.length < PAGE_SIZE) break;
   }
 
