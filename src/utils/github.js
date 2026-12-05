@@ -51,6 +51,7 @@ async function fetchRepositoryPages() {
   for (let page = 1; page <= MAX_PAGES; page += 1) {
     const controller = new AbortController();
     const timeout = window.setTimeout(() => controller.abort(), 10000);
+    let hasMorePages = true;
     try {
       const response = await fetch(
         `https://api.github.com/users/${USERNAME}/repos?per_page=${PAGE_SIZE}&page=${page}&sort=updated`,
@@ -69,10 +70,11 @@ async function fetchRepositoryPages() {
         && typeof repo.html_url === "string" && /^https?:\/\//i.test(repo.html_url)
       );
       repositories.push(...validBatch.map(normalize));
+      hasMorePages = batch.length === PAGE_SIZE;
     } finally {
       window.clearTimeout(timeout);
     }
-    if (batch.length < PAGE_SIZE) break;
+    if (!hasMorePages) break;
   }
 
   return uniqueRepositories(repositories);
