@@ -126,6 +126,16 @@ function contactForm() {
   const form = document.getElementById("contact-form");
   if (!form) return;
   const note = document.getElementById("cf-note");
+  const fields = {
+    name: form.querySelector("#cf-name"),
+    email: form.querySelector("#cf-email"),
+    message: form.querySelector("#cf-msg"),
+  };
+
+  Object.values(fields).forEach((field) => {
+    field?.addEventListener("input", () => field.removeAttribute("aria-invalid"));
+  });
+
   form.addEventListener("submit", (e) => {
     e.preventDefault();
     const data = new FormData(form);
@@ -134,9 +144,19 @@ function contactForm() {
     const message = (data.get("message") || "").toString().trim();
     const validEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
 
-    if (!name || !validEmail || !message || name.length > 80 || email.length > 254 || message.length > 3000) {
+    const invalid = {
+      name: !name || name.length > 80,
+      email: !validEmail || email.length > 254,
+      message: !message || message.length > 3000,
+    };
+    Object.entries(invalid).forEach(([key, isInvalid]) => {
+      if (isInvalid) fields[key]?.setAttribute("aria-invalid", "true");
+      else fields[key]?.removeAttribute("aria-invalid");
+    });
+
+    if (Object.values(invalid).some(Boolean)) {
       if (note) {
-        note.textContent = "Please complete every field with a valid email and stay within the field length limits.";
+        note.textContent = "Please correct the highlighted fields. Name: up to 80 characters; email: valid and up to 254; message: up to 3,000.";
         note.style.color = "var(--ember)";
       }
       gsap.fromTo(form, { x: -8 }, { x: 0, duration: 0.5, ease: "elastic.out(1,0.4)" });
