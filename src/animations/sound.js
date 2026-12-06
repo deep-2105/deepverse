@@ -27,7 +27,11 @@ export function initSound() {
 
   let ctx, master, ambGain, sfxGain, on = false, shimmerTimer, windTimer, removeUiSounds = () => {};
   const saved = (() => { try { return JSON.parse(localStorage.getItem("deepverse-sound")) || {}; } catch { return {}; } })();
-  let muted = true, ambOn = saved.ambOn ?? false, fxOn = saved.fxOn ?? true, level = saved.level ?? 0.6;
+  let muted = true;
+  let ambOn = typeof saved.ambOn === "boolean" ? saved.ambOn : false;
+  let fxOn = typeof saved.fxOn === "boolean" ? saved.fxOn : true;
+  const savedLevel = Number(saved.level);
+  let level = Number.isFinite(savedLevel) ? Math.min(1, Math.max(0, savedLevel)) : 0.6;
   ambBox.checked = ambOn;
   fxBox.checked = fxOn;
   vol.value = Math.round(level * 100);
