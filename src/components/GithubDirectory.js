@@ -94,6 +94,10 @@ export function initGithubDirectory(root) {
       render();
     })
     .catch(() => {
-      status.textContent = "Local project archive";
+      status.textContent = "Repository service unavailable";
+      const empty = document.createElement("p");
+      empty.className = "github-empty";
+      empty.textContent = "GitHub repositories could not be loaded right now. Please try again later.";
+      list.replaceChildren(empty);
     });
 }
