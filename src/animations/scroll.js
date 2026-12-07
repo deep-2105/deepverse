@@ -52,7 +52,9 @@ export function initScrollReveals() {
   gsap.utils.toArray(".skillcard").forEach((card) => {
     const bar = card.querySelector(".skill-bar i");
     if (!bar) return;
-    const level = Math.min(100, Math.max(0, Number(card.getAttribute("data-level")) || 80));
+    const rawLevel = card.getAttribute("data-level");
+    const parsedLevel = rawLevel === null ? 80 : Number(rawLevel);
+    const level = Number.isFinite(parsedLevel) ? Math.min(100, Math.max(0, parsedLevel)) : 80;
     ScrollTrigger.create({
       trigger: card,
       start: "top 82%",
