@@ -102,7 +102,13 @@ export function initSound() {
     }
   });
   fxBox.addEventListener("change", () => { fxOn = fxBox.checked; savePreference(); });
-  vol.addEventListener("input", () => { level = vol.value / 100; savePreference(); if (ctx) master.gain.linearRampToValueAtTime(level, ctx.currentTime + .1); });
+  vol.addEventListener("input", () => {
+    level = Math.min(1, Math.max(0, Number(vol.value) / 100));
+    savePreference();
+    if (!ctx || !master) return;
+    master.gain.cancelScheduledValues(ctx.currentTime);
+    master.gain.setTargetAtTime(level, ctx.currentTime, 0.04);
+  });
 
   return () => {
     clearTimeout(shimmerTimer); clearTimeout(windTimer); removeUiSounds();
