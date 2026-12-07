@@ -49,8 +49,8 @@ function resumeButtons() {
   });
 
   const meter = document.getElementById("ats-meter");
-  if (meter) {
-    const fill = document.getElementById("ats-fill");
+  const fill = document.getElementById("ats-fill");
+  if (meter && fill) {
     const val = document.getElementById("ats-val");
     const score = atsScore();
     ScrollTrigger.create({
